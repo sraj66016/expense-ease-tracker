@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Ease Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="heading-box">Expense Ease Tracker – Track your expense easily </div>
+
+  <main>
+    <div class="columns-container">
+
+      <!-- Financial Summary Column -->
+      <div class="column-box">
+        <h2><i class="fa-solid fa-chart-line"></i> Financial Summary</h2>
+        <div class="financial-stats">
+          <div class="stat-box">
+            <p class="stat-title">Total Balance</p>
+            <p class="stat-value">$0.00</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-title">Total Income</p>
+            <p class="stat-value">$0.00</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-title">Total Expenses</p>
+            <p class="stat-value">$0.00</p>
+          </div>
+        </div>
+
+        <!-- Pie Chart -->
+        <div class="chart-container">
+          <canvas id="transactionChart"></canvas>
+        </div>
+
+        <!-- Category Summary Table -->
+        <div class="category-summary">
+          <h3>Category Summary</h3>
+          <table id="categorySummary">
+            <thead>
+              <tr>
+                <th style="text-align:left;">Category</th>
+                <th style="text-align:right;">Amount ($)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Rows added by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Add Transaction Column -->
+      <div class="column-box">
+        <h2><i class="fa-solid fa-plus"></i> Add Transaction</h2>
+        <form class="transaction-form">
+          <label for="title">Transaction Title</label>
+          <input type="text" id="title" placeholder="e.g. Groceries, Salary">
+
+          <label for="amount">Amount ($)</label>
+          <input type="number" id="amount" placeholder="e.g. 100">
+
+          <label>Type</label>
+          <div class="type-boxes">
+            <div class="type-box income">Income ↓</div>
+            <div class="type-box expense">Expense ↑</div>
+          </div>
+
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="">Select a category</option>
+            <option value="salary">Salary</option>
+            <option value="food">Food</option>
+            <option value="rent">Rent</option>
+            <option value="shopping">Shopping</option>
+            <option value="others">Others</option>
+          </select>
+
+          <label for="date">Date</label>
+          <input type="date" id="date">
+
+          <button type="submit">Add Transaction</button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="recent-transactions">
+      <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Transactions</h2>
+      <div class="transaction-list"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 <span class="highlight">codewithsumit</span> | Expense Ease Tracker Project | All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

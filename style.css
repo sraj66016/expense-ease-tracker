@@ -1,0 +1,395 @@
+/* Reset defaults */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body and layout */
+html, body {
+  height: 100%;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+
+  /* Background image */
+  background-image: url('template-dark-navy-blue-luxury-premium-abstract-background-with-luxury-triangles-pattern-and-gold-lighting-lines-illustration-vector.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+/* Main content grows to push footer down */
+main {
+  flex: 1;
+}
+
+/* Heading box */
+.heading-box {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #007BFF; /* blue heading text */
+  margin: 2rem auto;
+  padding: 2rem;
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: bold;
+  border-radius: 25px;
+  width: calc(100% - 4rem);
+  max-width: 1200px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+
+/* Columns container */
+.columns-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  width: calc(100% - 4rem);
+  max-width: 1200px;
+  margin: 2rem auto;
+}
+
+/* Column box */
+.column-box {
+  background-color: rgba(255, 255, 255, 0.9);
+  flex: 1 1 calc(50% - 1rem);
+  padding: 1.5rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  text-align: left;
+  margin-bottom: 2rem;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.column-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.column-box h2 {
+  color: #007BFF; /* blue */
+  margin-bottom: 1rem;
+}
+
+/* Financial stats */
+.financial-stats {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  background-color: rgb(236, 234, 248);
+  flex: 1 1 calc(33% - 1rem);
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.stat-title {
+  font-weight: bold;
+  margin-bottom: 0.8rem;
+  font-size: 1.1rem;
+  color: #479bf5;   /* black text for titles */
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* Colors for financial summary values */
+.stat-box:nth-child(1) .stat-value { color: #007BFF; } /* Total Balance - blue */
+.stat-box:nth-child(2) .stat-value { color: #28a745; } /* Total Income - green */
+.stat-box:nth-child(3) .stat-value { color: #dc3545; } /* Total Expenses - red */
+
+/* Transaction form */
+.transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.transaction-form label {
+  font-weight: bold;
+  color: #007BFF; /* blue */
+}
+
+.transaction-form input,
+.transaction-form select {
+  padding: 0.8rem;
+  border-radius: 15px;
+  border: 1px solid #007BFF; /* blue border */
+  outline: none;
+  font-size: 1rem;
+  color: #007BFF; /* blue text */
+}
+
+.transaction-form input:focus,
+.transaction-form select:focus {
+  border-color: #0056b3;
+  box-shadow: 0 0 5px rgba(0,123,255,0.5);
+}
+
+.transaction-form button {
+  padding: 0.8rem;
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.transaction-form button:hover {
+  background-color: #0056b3;
+}
+
+/* Type selection boxes */
+.type-boxes {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.type-box {
+  flex: 1 1 50%;
+  background-color: rgb(236, 234, 248);
+  padding: 1.8rem 1rem;
+  border-radius: 20px;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  user-select: none;
+  font-size: 1.1rem;
+  color: #007BFF; /* blue type text */
+}
+
+.type-box.income { color: #28a745; } /* green for income */
+.type-box.expense { color: #dc3545; } /* red for expense */
+
+.type-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Pie chart */
+.chart-container {
+  width: 250px;
+  height: 250px;
+  margin: 20px auto;
+}
+
+/* Category summary table */
+.category-summary {
+  margin-top: 1.5rem;
+  background-color: rgba(245, 245, 245, 0.95);
+  padding: 1rem 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  overflow-x: auto;
+}
+
+.category-summary h3 {
+  color: #007BFF; /* blue */
+  margin-bottom: 0.8rem;
+  font-size: 1.2rem;
+}
+
+#categorySummary th,
+#categorySummary td {
+  padding: 10px 15px;
+  border-bottom: 1px solid #ccc;
+  color: #007BFF; /* blue */
+}
+
+#categorySummary td.amount { text-align: right; }
+#categorySummary td.category { text-align: left; }
+
+/* Recent transactions */
+.recent-transactions {
+  background-color: rgba(255, 255, 255, 0.9);
+  width: calc(100% - 4rem);
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 25px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+
+.recent-transactions h2 {
+  font-size: 1.5rem;
+  color:#007BFF; /* blue */
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f5f5f5;
+  padding: 1rem 1.2rem;
+  border-radius: 20px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+/* Transaction text colors */
+.transaction-title { color: #007BFF; font-weight: bold; }
+.transaction-date { color: #007BFF; font-weight: bold; }
+.transaction-amount.income { color: #28a745; font-weight: bold; } /* green */
+.transaction-amount.expense { color: #dc3545; font-weight: bold; } /* red */
+
+/* Delete button */
+.delete-btn-unique {
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.delete-btn-unique:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+  color: white;
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  margin-top: auto;
+}
+
+footer .highlight {
+  color: #007BFF;
+  font-weight: bold;
+}
+
+/* Background overlay for boxes */
+.column-box,
+.heading-box,
+.recent-transactions,
+.category-summary {
+  background-image: url('template-dark-navy-blue-luxury-premium-abstract-background-with-luxury-triangles-pattern-and-gold-lighting-lines-illustration-vector.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: rgba(0, 0, 0, 0.25);
+  background-blend-mode: overlay;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  color: #fff;
+}
+
+
+
+/* Category select + Date input text black */
+.transaction-form select,
+.transaction-form input[type="date"] {
+  color: #6b6b8d  !important;
+}
+
+/* Placeholder black */
+.transaction-form input::placeholder,
+.transaction-form select::placeholder {
+  color: #6b6b8d !important;
+  opacity: 1;
+}
+/* Input and select values black */
+.transaction-form input,
+.transaction-form select {
+  color:#6b6b8d  !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .columns-container { gap: 1.5rem; }
+  .column-box { padding: 1.2rem; flex: 1 1 100%; }
+  .recent-transactions { padding: 1.5rem; max-width: 90%; }
+  .chart-container { width: 200px; height: 200px; }
+}
+
+@media (max-width: 600px) {
+  .heading-box, .recent-transactions { width: calc(100% - 2rem); padding: 1rem; }
+  .transaction-item { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .chart-container { width: 180px; height: 180px; }
+}
+/* Category Summary Table */
+#categorySummary {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#categorySummary th, 
+#categorySummary td {
+  padding: 10px 15px;
+  border-bottom: 1px solid #ccc;
+  font-weight: bold;
+  color: #007BFF; /* heading/text color */
+}
+
+#categorySummary th {
+  text-align: left; /* Category heading left */
+}
+
+#categorySummary td.category {
+  text-align: left; /* Category values left */
+}
+
+#categorySummary td.amount {
+  text-align: right; /* Amount values right */
+  min-width: 80px; /* optional, keeps numbers aligned */
+}
+/* Blue glow on column hover */
+.column-box {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border 0.4s ease;
+  border: 2px solid transparent; /* default no border */
+}
+
+.column-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+  border: 2px solid #007BFF; /* blue border on hover */
+  /* optional: glowing effect */
+  box-shadow: 0 0 15px rgba(0, 123, 255, 0.5), 0 15px 30px rgba(0,0,0,0.25);
+}
+/* Permanent blue glow for heading box */
+.heading-box {
+  border: 2px solid transparent; /* keeps shape */
+  box-shadow: 
+    0 0 15px rgba(0, 123, 255, 0.5), /* blue glow */
+    0 6px 15px rgba(0, 0, 0, 0.25);   /* original shadow */
+  transition: none; /* always visible, no hover needed */
+}
